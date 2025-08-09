@@ -131,6 +131,33 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+    // 个人中心菜单项点击事件
+    document.addEventListener('click', function(e) {
+        if (e.target.closest('.menu-item')) {
+            const menuItem = e.target.closest('.menu-item');
+            const menuText = menuItem.querySelector('span').textContent;
+            
+            // 添加点击效果
+            menuItem.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                menuItem.style.transform = 'scale(1)';
+            }, 150);
+            
+            // 根据菜单项显示不同内容
+            switch(menuText) {
+                case '我的关注':
+                    showMyFollowDialog();
+                    break;
+                case '关于我们':
+                    showAboutUsDialog();
+                    break;
+                case '帮助中心':
+                    showHelpCenterDialog();
+                    break;
+            }
+        }
+    });
+
     // 推荐问题按钮功能
     document.addEventListener('click', function(e) {
         if (e.target.classList.contains('question-btn')) {
@@ -523,6 +550,153 @@ document.addEventListener('DOMContentLoaded', function() {
             smartSuggestions.style.display = 'none';
         }
         continueAskingDiv.style.display = 'none';
+    }
+
+    // 个人中心弹窗函数
+    function showMyFollowDialog() {
+        const dialog = document.createElement('div');
+        dialog.className = 'profile-dialog-overlay';
+        dialog.innerHTML = `
+            <div class="profile-dialog">
+                <div class="profile-dialog-header">
+                    <h3>我的关注</h3>
+                    <button class="profile-close-btn">&times;</button>
+                </div>
+                <div class="profile-dialog-content">
+                    <div class="follow-list">
+                        <div class="follow-item">
+                            <span class="follow-icon">🏭</span>
+                            <div class="follow-info">
+                                <h4>汉诺威工业博览会</h4>
+                                <p>2024年4月22日 - 4月26日</p>
+                            </div>
+                            <button class="unfollow-btn">取消关注</button>
+                        </div>
+                        <div class="follow-item">
+                            <span class="follow-icon">💻</span>
+                            <div class="follow-info">
+                                <h4>CES国际消费电子展</h4>
+                                <p>2024年1月9日 - 1月12日</p>
+                            </div>
+                            <button class="unfollow-btn">取消关注</button>
+                        </div>
+                        <div class="follow-item">
+                            <span class="follow-icon">🔧</span>
+                            <div class="follow-info">
+                                <h4>泰国工业博览会</h4>
+                                <p>2024年5月15日 - 5月18日</p>
+                            </div>
+                            <button class="unfollow-btn">取消关注</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(dialog);
+        setupDialogClose(dialog);
+    }
+
+    function showAboutUsDialog() {
+        const dialog = document.createElement('div');
+        dialog.className = 'profile-dialog-overlay';
+        dialog.innerHTML = `
+            <div class="profile-dialog">
+                <div class="profile-dialog-header">
+                    <h3>关于我们</h3>
+                    <button class="profile-close-btn">&times;</button>
+                </div>
+                <div class="profile-dialog-content">
+                    <div class="about-content">
+                        <div class="about-section">
+                            <h4>🎯 展查查</h4>
+                            <p>专业的国际会展资讯平台</p>
+                        </div>
+                        <div class="about-section">
+                            <h4>💡 我们的使命</h4>
+                            <p>为全球参展商提供精准、及时的展会信息，通过AI技术实现个性化推荐，让每一次参展都更有价值。</p>
+                        </div>
+                        <div class="about-section">
+                            <h4>🌟 核心优势</h4>
+                            <ul>
+                                <li>🤖 AI智能推荐系统</li>
+                                <li>🌍 全球展会数据覆盖</li>
+                                <li>📱 移动端优化体验</li>
+                                <li>💬 实时咨询服务</li>
+                            </ul>
+                        </div>
+                        <div class="about-section">
+                            <h4>📧 联系我们</h4>
+                            <p>邮箱: contact@zhanchaha.com</p>
+                            <p>电话: +86 400-123-4567</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(dialog);
+        setupDialogClose(dialog);
+    }
+
+    function showHelpCenterDialog() {
+        const dialog = document.createElement('div');
+        dialog.className = 'profile-dialog-overlay';
+        dialog.innerHTML = `
+            <div class="profile-dialog">
+                <div class="profile-dialog-header">
+                    <h3>帮助中心</h3>
+                    <button class="profile-close-btn">&times;</button>
+                </div>
+                <div class="profile-dialog-content">
+                    <div class="help-content">
+                        <div class="help-section">
+                            <h4>📱 如何使用</h4>
+                            <div class="help-item">
+                                <strong>Q: 如何搜索展会？</strong>
+                                <p>A: 在首页搜索框中输入关键词，或点击AI对话进行智能推荐。</p>
+                            </div>
+                            <div class="help-item">
+                                <strong>Q: 如何关注展会？</strong>
+                                <p>A: 在展会详情页点击"关注"按钮，可在"我的关注"中查看。</p>
+                            </div>
+                        </div>
+                        <div class="help-section">
+                            <h4>🤖 AI功能</h4>
+                            <div class="help-item">
+                                <strong>Q: AI推荐如何工作？</strong>
+                                <p>A: 基于您的搜索历史和兴趣偏好，智能推荐相关展会。</p>
+                            </div>
+                        </div>
+                        <div class="help-section">
+                            <h4>🛠️ 常见问题</h4>
+                            <div class="help-item">
+                                <strong>Q: 忘记密码怎么办？</strong>
+                                <p>A: 请联系客服 contact@zhanchaha.com 重置密码。</p>
+                            </div>
+                            <div class="help-item">
+                                <strong>Q: 如何联系客服？</strong>
+                                <p>A: 邮箱: contact@zhanchaha.com<br/>电话: +86 400-123-4567</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(dialog);
+        setupDialogClose(dialog);
+    }
+
+    function setupDialogClose(dialog) {
+        const closeBtn = dialog.querySelector('.profile-close-btn');
+        closeBtn.addEventListener('click', () => {
+            dialog.remove();
+        });
+        
+        // 点击背景关闭
+        dialog.addEventListener('click', (e) => {
+            if (e.target === dialog) {
+                dialog.remove();
+            }
+        });
     }
 
     // 生成对话总结
