@@ -39,8 +39,8 @@
                         <div class="suggested-questions">
                             <p class="suggestions-title">💡 试试这些问题</p>
                             <div class="question-buttons">
-                                <button class="question-btn" data-question="推荐一些工业制造相关的国际展会">🏭 工业制造展会</button>
-                                <button class="question-btn" data-question="有什么科技创新类的展会值得参加">💻 科技创新展会</button>
+                                <button class="question-btn" data-question="2025年最热展会-CES">📈 Trend：CES 展</button>
+                                <button class="question-btn" data-question="泰国最近有什么工业展">🇹🇭 泰国最近有什么工业展</button>
                                 <button class="question-btn" data-question="汽车行业有哪些重要的展会">🚗 汽车行业展会</button>
                                 <button class="question-btn" data-question="医疗器械展会推荐">🏥 医疗器械展会</button>
                                 <button class="question-btn" data-question="食品饮料行业展会信息">🍽️ 食品饮料展会</button>
@@ -68,6 +68,21 @@
                 </div>
 
                 <!-- 继续追问区域 -->
+                <!-- 智能追问建议 -->
+                <div class="smart-suggestions" id="smart-suggestions" style="display: none;">
+                    <div class="suggestions-container">
+                        <div class="suggestion-item" data-question="这个展会规模如何？">
+                            <span class="suggestion-text">这个展会规模如何？</span>
+                        </div>
+                        <div class="suggestion-item" data-question="有哪些知名企业参展？">
+                            <span class="suggestion-text">有哪些知名企业参展？</span>
+                        </div>
+                        <div class="suggestion-item" data-question="展会门票价格是多少？">
+                            <span class="suggestion-text">展会门票价格是多少？</span>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="continue-asking" id="continue-asking" style="display: none;">
                     <div class="continue-input-wrapper">
                         <input type="text" class="continue-input" placeholder="继续追问..." id="continue-input">
@@ -98,7 +113,7 @@
                     <!-- 移动端筛选栏 -->
                     <div class="mobile-filter-bar">
                         <div class="filter-tabs">
-                            <button class="filter-tab active" data-filter="all">全部</button>
+                            <button class="filter-tab active" data-filter="all">默认</button>
                             <button class="filter-tab" data-filter="industrial">工业</button>
                             <button class="filter-tab" data-filter="tech">科技</button>
                             <button class="filter-tab" data-filter="automotive">汽车</button>
@@ -142,7 +157,7 @@
                                 <div class="filter-section-modal">
                                     <label class="filter-section-title">行业类型</label>
                                     <div class="filter-options">
-                                        <button class="filter-option active" data-type="industry" data-value="">全部</button>
+                                        <button class="filter-option active" data-type="industry" data-value="">默认</button>
                                         <button class="filter-option" data-type="industry" data-value="industrial">工业制造</button>
                                         <button class="filter-option" data-type="industry" data-value="tech">科技电子</button>
                                         <button class="filter-option" data-type="industry" data-value="automotive">汽车交通</button>
@@ -153,7 +168,7 @@
                                 <div class="filter-section-modal">
                                     <label class="filter-section-title">国家地区</label>
                                     <div class="filter-options">
-                                        <button class="filter-option active" data-type="country" data-value="">全部</button>
+                                        <button class="filter-option active" data-type="country" data-value="">默认</button>
                                         <button class="filter-option" data-type="country" data-value="china">中国</button>
                                         <button class="filter-option" data-type="country" data-value="germany">德国</button>
                                         <button class="filter-option" data-type="country" data-value="usa">美国</button>
@@ -176,13 +191,8 @@
                         </div>
                     </div>
 
-                    <!-- 展会列表 -->
-                    <div class="exhibition-content">
-                        <div class="exhibition-header">
-                            <div class="result-count">
-                                <span id="result-count">找到 <strong>24</strong> 个展会</span>
-                            </div>
-                        </div>
+                                            <!-- 展会列表 -->
+                        <div class="exhibition-content">
 
                         <div class="exhibition-grid-marketplace">
                             <!-- 展会列表将由 JavaScript 动态生成 -->
@@ -309,8 +319,8 @@
         <!-- 底部导航栏 -->
         <div class="bottom-nav">
             <div class="nav-item active" data-tab="tab-recommend">
-                <div class="nav-icon">🏠</div>
-                <span>推荐</span>
+                <div class="nav-icon">🔍</div>
+                <span>搜索</span>
             </div>
             <div class="nav-item" data-tab="tab-exhibitions">
                 <div class="nav-icon">🎪</div>

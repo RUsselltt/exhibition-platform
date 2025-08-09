@@ -427,6 +427,44 @@ body {
 
 
 /* 继续追问区域 */
+/* 智能追问建议 */
+.smart-suggestions {
+    padding: 12px 20px 8px;
+    background: white;
+}
+
+.suggestions-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.suggestion-item {
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.suggestion-item:hover {
+    background: #f0f4ff;
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.suggestion-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: #6b7280;
+}
+
+.suggestion-item:hover .suggestion-text {
+    color: #667eea;
+}
+
 .continue-asking {
     padding: 16px;
     background: #f8fafc;
@@ -515,6 +553,8 @@ body {
     padding: 0;
     background: #ffffff;
     scroll-behavior: smooth;
+    /* 确保内容可以完全展开，不被限制高度 */
+    min-height: auto;
 }
 
 .chat-messages::-webkit-scrollbar {
@@ -650,63 +690,9 @@ body {
     border-color: #667eea;
 }
 
-/* 展会推荐区域 */
-.exhibition-recommendations {
-    background: #f9fafb;
-    border-top: 1px solid #e5e7eb;
-    padding: 20px 16px;
-    margin-top: auto;
-}
 
-.recommendations-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 16px;
-}
 
-.recommendations-title {
-    font-size: 16px;
-    font-weight: 600;
-    color: #374151;
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
 
-.recommendations-toggle {
-    font-size: 12px;
-    color: #6b7280;
-    cursor: pointer;
-    user-select: none;
-}
-
-.recommendations-toggle:hover {
-    color: #374151;
-}
-
-.recommendations-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 12px;
-    max-height: 200px;
-    overflow-y: auto;
-}
-
-.recommendations-grid::-webkit-scrollbar {
-    height: 4px;
-}
-
-.recommendations-grid::-webkit-scrollbar-track {
-    background: #f1f1f1;
-    border-radius: 2px;
-}
-
-.recommendations-grid::-webkit-scrollbar-thumb {
-    background: #c1c1c1;
-    border-radius: 2px;
-}
 
 /* 展会推荐卡片 */
 .exhibition-card-chat {
@@ -818,6 +804,125 @@ body {
     flex-direction: column;
     gap: 12px;
     margin: 12px 0;
+}
+
+/* 独立展会推荐区域 */
+.exhibition-recommendations {
+    margin: 16px 0;
+    padding: 0 20px;
+    /* 确保不产生独立滚动 */
+    overflow: visible;
+}
+
+.recommendations-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.recommend-icon {
+    font-size: 16px;
+}
+
+.recommend-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.recommendations-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* 简化的展会卡片 */
+.exhibition-card-simple {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.exhibition-card-simple:hover {
+    border-color: #667eea;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+    transform: translateY(-1px);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 6px;
+}
+
+.card-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #111827;
+    line-height: 1.3;
+    flex: 1;
+    /* 标题最多显示2行 */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-arrow {
+    color: #9ca3af;
+    font-size: 14px;
+    font-weight: 600;
+    margin-left: 6px;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.exhibition-card-simple:hover .card-arrow {
+    color: #667eea;
+    transform: translateX(2px);
+}
+
+.card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 8px;
+    flex: 1;
+}
+
+.card-info {
+    font-size: 12px;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.card-reason {
+    margin: 0;
+    font-size: 12px;
+    color: #667eea;
+    font-weight: 500;
+    line-height: 1.4;
+    background: #f0f4ff;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border-left: 2px solid #667eea;
+    /* 推荐理由最多显示3行 */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 /* 参考页面风格的信息卡片 */
@@ -1179,36 +1284,9 @@ body {
     gap: 12px;
 }
 
-.exhibition-card-simple {
-    background: white;
-    border-radius: 12px;
-    padding: 12px;
-    display: flex;
-    gap: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    transition: transform 0.2s;
-    cursor: pointer;
-}
 
-.exhibition-card-simple:hover {
-    transform: translateY(-1px);
-}
 
-/* 展会图片占位符样式 */
-.exhibition-card-simple .exhibition-image {
-    width: 80px;
-    height: 60px;
-    border-radius: 8px;
-    position: relative;
-    overflow: hidden;
-}
 
-.exhibition-card-simple .exhibition-image img {
-    width: 100%;
-    height: 100%;
-    border-radius: 8px;
-    object-fit: cover;
-}
 
 .image-placeholder {
     width: 100%;
@@ -1284,24 +1362,7 @@ body {
     background: linear-gradient(135deg, #96CEB4 0%, #B4D8C4 100%);
 }
 
-.exhibition-card-simple .exhibition-info {
-    flex: 1;
-}
 
-.exhibition-card-simple .exhibition-info h3 {
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 4px;
-    color: #333;
-    line-height: 1.3;
-}
-
-.exhibition-card-simple .location,
-.exhibition-card-simple .date {
-    font-size: 11px;
-    color: #666;
-    margin-bottom: 2px;
-}
 
 .recommend-reason {
     margin-top: 8px;
@@ -2344,15 +2405,7 @@ body {
     background: white;
 }
 
-.result-count {
-    font-size: 14px;
-    color: #6b7280;
-}
 
-.result-count strong {
-    color: #374151;
-    font-weight: 600;
-}
 
 
 

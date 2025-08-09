@@ -1,5 +1,11 @@
 // 展会资讯平台 JavaScript
 
+// 全局函数：打开展会详情页
+function openExhibitionDetail(exhibitionId) {
+    // 所有展会都跳转到示例详情页
+    window.open('exhibition-detail.html', '_blank');
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     // Tab切换功能
     const navItems = document.querySelectorAll('.nav-item');
@@ -108,6 +114,18 @@ document.addEventListener('DOMContentLoaded', function() {
             e.preventDefault();
             const question = continueInput.value.trim();
             if (question) {
+                sendContinueQuestion(question);
+            }
+        }
+    });
+
+    // 智能建议点击事件
+    document.addEventListener('click', function(e) {
+        if (e.target.closest('.suggestion-item')) {
+            const suggestionItem = e.target.closest('.suggestion-item');
+            const question = suggestionItem.getAttribute('data-question');
+            if (question) {
+                // 将建议问题填入输入框并发送
                 sendContinueQuestion(question);
             }
         }
@@ -429,56 +447,37 @@ document.addEventListener('DOMContentLoaded', function() {
     function addExhibitionCards(exhibitions) {
         currentRecommendations = exhibitions;
         
-        // 创建展会推荐消息
+        // 创建简化的展会推荐卡片
         const exhibitionCardsHTML = exhibitions.map(exhibition => `
-            <div class="exhibition-card-inline" data-exhibition-id="${exhibition.id}">
-                <div class="exhibition-image ${exhibition.imageClass}">
-                    <div class="image-placeholder">
-                        <span class="image-icon">${exhibition.icon}</span>
-                    </div>
+            <div class="exhibition-card-simple" onclick="openExhibitionDetail('${exhibition.id}')">
+                <div class="card-header">
+                    <h4 class="card-title">${exhibition.title}</h4>
+                    <span class="card-arrow">→</span>
                 </div>
-                <div class="exhibition-info">
-                    <h4>${exhibition.title}</h4>
-                    <p class="exhibition-location">📍 ${exhibition.location}</p>
-                    <p class="exhibition-date">📅 ${exhibition.date}</p>
-                    <p class="exhibition-reason">${exhibition.reason}</p>
+                <div class="card-meta">
+                    <span class="card-info">📅 ${exhibition.date}</span>
+                    <span class="card-info">📍 ${exhibition.location}</span>
                 </div>
+                <p class="card-reason">${exhibition.reason}</p>
             </div>
         `).join('');
         
-        // 添加为AI消息
-        const messageId = ++messageIdCounter;
-        const currentTime = new Date().toLocaleTimeString('zh-CN', { 
-            hour: '2-digit', 
-            minute: '2-digit' 
-        });
+        // 创建独立的展会推荐区域
+        const recommendationsDiv = document.createElement('div');
+        recommendationsDiv.className = 'exhibition-recommendations';
+        recommendationsDiv.id = `recommendations-${++messageIdCounter}`;
         
-        const exhibitionMessageDiv = document.createElement('div');
-        exhibitionMessageDiv.className = 'message ai-message';
-        exhibitionMessageDiv.id = `message-${messageId}`;
-        
-        exhibitionMessageDiv.innerHTML = `
-            <div class="message-wrapper">
-                <div class="message-avatar">
-                    <span class="avatar-icon">小</span>
-                </div>
-                <div class="message-content">
-                    <div class="message-header">
-                        <span class="sender-name">展查查</span>
-                        <span class="message-time">${currentTime}</span>
-                    </div>
-                    <div class="message-text">
-                        <p><strong>🎯 为您推荐的展会：</strong></p>
-                        <div class="exhibition-cards-container">
-                            ${exhibitionCardsHTML}
-                        </div>
-                        <p style="font-size: 13px; color: #6b7280; margin-top: 12px;">💡 点击展会卡片查看详情或继续询问</p>
-                    </div>
-                </div>
+        recommendationsDiv.innerHTML = `
+            <div class="recommendations-header">
+                <span class="recommend-icon">🎯</span>
+                <span class="recommend-title">为您推荐的展会</span>
+            </div>
+            <div class="recommendations-grid">
+                ${exhibitionCardsHTML}
             </div>
         `;
         
-        chatMessages.appendChild(exhibitionMessageDiv);
+        chatMessages.appendChild(recommendationsDiv);
         chatMessages.scrollTop = chatMessages.scrollHeight;
         
         // 显示继续追问区域
@@ -509,16 +508,31 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function showContinueAsking() {
+        // 显示智能建议
+        const smartSuggestions = document.getElementById('smart-suggestions');
+        if (smartSuggestions) {
+            smartSuggestions.style.display = 'block';
+        }
         continueAskingDiv.style.display = 'block';
     }
 
     function hideContinueAsking() {
+        // 隐藏智能建议
+        const smartSuggestions = document.getElementById('smart-suggestions');
+        if (smartSuggestions) {
+            smartSuggestions.style.display = 'none';
+        }
         continueAskingDiv.style.display = 'none';
     }
 
     // 生成对话总结
     function generateChatSummary(userMessage) {
         const summaries = {
+            '2025年最热展会-CES': 'CES展会搜索趋势分析',
+            'CES 展': 'CES热门搜索咨询',
+            'trend': 'CES展会搜索趋势分析',
+            '趋势分析': 'CES热门搜索咨询',
+            '泰国': '泰国工业展会咨询',
             '科技创新': '科技创新展会咨询',
             '工业制造': '工业制造展会推荐',
             '汽车交通': '汽车交通展会信息',
@@ -647,6 +661,44 @@ document.addEventListener('DOMContentLoaded', function() {
                     reason: '亚洲最具影响力的工业展，展示最新制造技术'
                 }
             ],
+            thailand_industrial: [
+                {
+                    id: 'metalex-thailand',
+                    title: 'METALEX 泰国金属加工展',
+                    location: '泰国曼谷BITEC展览中心',
+                    date: '2024.11.20-11.23',
+                    imageClass: 'hannover-bg',
+                    icon: '⚙️',
+                    reason: '东南亚最大的金属加工和机械展会，泰国工业制造的风向标'
+                },
+                {
+                    id: 'manufacturing-expo-thailand',
+                    title: '泰国国际制造技术展',
+                    location: '泰国曼谷Impact展览中心',
+                    date: '2024.06.19-06.22',
+                    imageClass: 'ces-bg',
+                    icon: '🏭',
+                    reason: '泰国最权威的制造技术展，聚焦自动化和智能制造'
+                },
+                {
+                    id: 'thailand-industry-expo',
+                    title: '泰国工业博览会',
+                    location: '泰国曼谷Queen Sirikit国际会议中心',
+                    date: '2024.05.15-05.18',
+                    imageClass: 'basel-bg',
+                    icon: '🔧',
+                    reason: '泰国本土最具影响力的工业展，展示泰国4.0政策下的工业发展'
+                },
+                {
+                    id: 'asean-machinery-thailand',
+                    title: '东盟机械设备展（泰国）',
+                    location: '泰国曼谷Impact展览中心',
+                    date: '2024.10.08-10.11',
+                    imageClass: 'milan-bg',
+                    icon: '🛠️',
+                    reason: '东盟地区重要的机械设备展，连接泰国与东盟市场的桥梁'
+                }
+            ],
             tech: [
                 {
                     id: 'ces',
@@ -685,7 +737,63 @@ document.addEventListener('DOMContentLoaded', function() {
         let exhibitions = [];
         let responseText = '';
 
-        if (question.includes('工业') || question.includes('制造') || question.includes('机械')) {
+        if (question.includes('2025年最热展会-CES') || question.includes('CES 展') || question.includes('trend') || question.includes('趋势分析')) {
+            // 趋势分析 - 重点推荐CES
+            exhibitions = [
+                {
+                    id: 'ces-2025',
+                    title: '国际消费电子展 CES 2025',
+                    location: '美国拉斯维加斯会展中心',
+                    date: '2025.01.07-01.10',
+                    imageClass: 'ces-bg',
+                    icon: '💻',
+                    reason: '🔥 热门搜索第一：全球科技风向标，AI革命的最前沿'
+                }
+            ];
+            responseText = `📈 **展会搜索趋势实时报告**
+
+🔥 **当前最热门搜索展会**：
+
+**🥇 第一名：CES 消费电子展**
+- 搜索热度：⬆️ 456% 
+- 关注焦点：AI、自动驾驶、元宇宙
+- 搜索用户：科技企业、投资机构、媒体
+
+💡 **为什么CES这么火？**
+✅ **AI爆发年**：2025年将是AI技术全面商业化元年
+✅ **科技巨头齐聚**：苹果、谷歌、微软重磅参展
+✅ **投资风口**：新兴科技公司展示突破性产品
+✅ **媒体聚焦**：全球3000+媒体现场报道
+
+🎯 **CES 2025亮点预测**：
+• 生成式AI应用大爆发
+• 自动驾驶L4级商业化
+• XR/VR新一代产品发布
+• 可持续科技解决方案
+
+🌟 **小查推荐**：CES不仅是展会，更是科技趋势的风向标。想了解未来3-5年的科技发展方向，CES是必去的展会！`;
+        } else if (question.includes('泰国') && (question.includes('工业') || question.includes('制造'))) {
+            // 泰国工业展
+            category = 'thailand_industrial';
+            exhibitions = exhibitionsDB.thailand_industrial;
+            responseText = `🇹🇭 **泰国工业展会专业分析**
+
+🎯 **泰国工业4.0政策机遇**：
+泰国正在大力推进"泰国4.0"国家战略，重点发展智能制造、数字经济和创新产业。这为中国企业在泰国市场带来了巨大商机。
+
+🏭 **泰国工业展会特色**：
+• **地理优势**：东盟门户，辐射6亿人口市场
+• **政策支持**：泰国4.0战略，大力引进先进制造技术
+• **成本优势**：参展成本比欧美展会低30-50%
+• **语言友好**：华人群体庞大，沟通便利
+
+💼 **商务建议**：
+1. **METALEX**是必参展会 - 东南亚最大金属加工展
+2. **制造技术展**聚焦自动化 - 与泰国4.0政策高度匹配
+3. **最佳参展时间**：11月（METALEX）和6月（制造技术展）
+
+🌟 **市场洞察**：泰国制造业正处于转型升级关键期，对智能制造设备需求旺盛，建议重点关注：`;
+        } else if (question.includes('工业') || question.includes('制造') || question.includes('机械')) {
             category = 'industrial';
             exhibitions = exhibitionsDB.industrial;
             if (isDeepThinking) {
@@ -1150,7 +1258,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const filterOptions = document.querySelectorAll('.filter-option');
     const filterResetBtn = document.querySelector('.filter-reset-btn');
     const filterConfirmBtn = document.querySelector('.filter-confirm-btn');
-    const resultCount = document.getElementById('result-count');
     
     // 排序功能
     const sortTriggerBtn = document.getElementById('sort-trigger-btn');
@@ -1323,7 +1430,6 @@ document.addEventListener('DOMContentLoaded', function() {
         // 模拟筛选结果
         const mockResults = generateFilteredResults(currentFilters.industry, currentFilters.country, '');
         updateExhibitionList(mockResults);
-        updateResultCount(mockResults.length);
         
         // 应用排序
         if (currentFilters.sort) {
@@ -1335,8 +1441,9 @@ document.addEventListener('DOMContentLoaded', function() {
     function initializeExhibitionList() {
         const mockResults = generateFilteredResults('', '', '');
         updateExhibitionList(mockResults);
-        updateResultCount(mockResults.length);
     }
+
+
 
     // 应用排序功能
     function applySorting(sortType) {
@@ -1480,7 +1587,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const exhibitionGrid = document.querySelector('.exhibition-grid-marketplace');
         
         exhibitionGrid.innerHTML = exhibitions.map(exhibition => `
-            <div class="exhibition-card-marketplace">
+            <div class="exhibition-card-marketplace" onclick="openExhibitionDetail('${exhibition.id || 'default'}')">
                 <div class="exhibition-details">
                     <h3 class="exhibition-title">${exhibition.title}</h3>
                     <div class="exhibition-meta">
@@ -1511,12 +1618,7 @@ document.addEventListener('DOMContentLoaded', function() {
         `).join('');
     }
 
-    // 更新结果数量
-    function updateResultCount(count) {
-        if (resultCount) {
-            resultCount.innerHTML = `找到 <strong>${count}</strong> 个展会`;
-        }
-    }
+
 
     console.log('展会资讯平台初始化完成');
 }); 
