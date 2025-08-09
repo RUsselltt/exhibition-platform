@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>展会资讯平台</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 主内容区域 -->
+        <div class="main-content">
+            <!-- 小查对话 Tab -->
+            <div id="tab-recommend" class="tab-content active">
+                <!-- 初始居中搜索界面 -->
+                <div class="initial-search-container" id="initial-search-container">
+                    <div class="brand-section">
+                        <div class="brand-logo">
+                            <span class="logo-icon">🔍</span>
+                            <span class="brand-name">展查查</span>
+                        </div>
+                        <p class="brand-subtitle">专业的国际会展资讯平台</p>
+                    </div>
+                    
+                    <div class="center-search-box">
+                        <div class="search-input-wrapper">
+                            <textarea 
+                                placeholder="搜索展会信息、行业动态、参展建议..." 
+                                id="center-search-input" 
+                                class="center-search-input"
+                                rows="1"></textarea>
+                            <div class="search-actions">
+                                <button class="center-voice-btn" id="center-voice-btn" title="语音输入">🎤</button>
+                                <button class="center-send-btn" id="center-send-btn" title="发送">➤</button>
+                            </div>
+                        </div>
+
+                        
+                        <div class="suggested-questions">
+                            <p class="suggestions-title">💡 试试这些问题</p>
+                            <div class="question-buttons">
+                                <button class="question-btn" data-question="推荐一些工业制造相关的国际展会">🏭 工业制造展会</button>
+                                <button class="question-btn" data-question="有什么科技创新类的展会值得参加">💻 科技创新展会</button>
+                                <button class="question-btn" data-question="汽车行业有哪些重要的展会">🚗 汽车行业展会</button>
+                                <button class="question-btn" data-question="医疗器械展会推荐">🏥 医疗器械展会</button>
+                                <button class="question-btn" data-question="食品饮料行业展会信息">🍽️ 食品饮料展会</button>
+                                <button class="question-btn" data-question="时尚服装展会有哪些">👗 时尚服装展会</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 对话模式界面 (初始隐藏) -->
+                <div class="chat-mode-container" id="chat-mode-container" style="display: none;">
+                    <div class="chat-header">
+                        <button class="back-btn" id="back-to-search" title="返回搜索页">←</button>
+                        <div class="chat-title">
+                            <span class="chat-summary" id="chat-summary">对话总结</span>
+                        </div>
+                        <button class="history-btn" id="history-btn" title="历史对话">📋</button>
+                    </div>
+                
+                <!-- 对话区域 -->
+                <div class="chat-container" id="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <!-- 对话消息将在这里动态生成 -->
+                    </div>
+                </div>
+
+                <!-- 继续追问区域 -->
+                <div class="continue-asking" id="continue-asking" style="display: none;">
+                    <div class="continue-input-wrapper">
+                        <input type="text" class="continue-input" placeholder="继续追问..." id="continue-input">
+                        <button class="continue-send-btn" id="continue-send-btn">→</button>
+                    </div>
+                </div>
+
+                                        <!-- 输入区域 - 只在初始状态显示 -->
+                    <div class="chat-input-area" id="chat-input-area">
+                         <div class="input-container">
+                             <textarea 
+                                    placeholder="告诉展查查您的需求..." 
+                                    id="chat-input" 
+                                    class="chat-input"
+                                    rows="1"></textarea>
+                             <div class="input-actions">
+                                 <button class="voice-btn" id="voice-input-btn" title="语音输入">🎤</button>
+                                 <button class="send-btn" id="send-message-btn" title="发送消息">➤</button>
+                             </div>
+                         </div>
+                   </div>
+                </div>
+            </div>
+
+            <!-- 展会 Tab -->
+            <div id="tab-exhibitions" class="tab-content">
+                <div class="exhibition-container">
+                    <!-- 移动端筛选栏 -->
+                    <div class="mobile-filter-bar">
+                        <div class="filter-tabs">
+                            <button class="filter-tab active" data-filter="all">全部</button>
+                            <button class="filter-tab" data-filter="industrial">工业</button>
+                            <button class="filter-tab" data-filter="tech">科技</button>
+                            <button class="filter-tab" data-filter="automotive">汽车</button>
+                            <button class="filter-tab" data-filter="fashion">时尚</button>
+                        </div>
+                        <div class="filter-actions">
+                            <button class="sort-trigger-btn" id="sort-trigger-btn">
+                                <span id="current-sort-text">推荐</span>
+                                <span class="sort-arrow">▼</span>
+                            </button>
+                            <button class="more-filters-btn" id="more-filters-btn">
+                                <span>筛选</span>
+                                <span class="filter-icon">⚙️</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 排序菜单 -->
+                    <div class="sort-menu-overlay" id="sort-menu-overlay" style="display: none;">
+                        <div class="sort-menu-content">
+                            <div class="sort-menu-header">
+                                <h3>排序方式</h3>
+                                <button class="sort-close-btn" id="sort-close-btn">×</button>
+                            </div>
+                            <div class="sort-options">
+                                <button class="sort-option active" data-sort="smart">智能推荐</button>
+                                <button class="sort-option" data-sort="time">时间排序</button>
+                                <button class="sort-option" data-sort="popularity">热度排序</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 筛选弹窗 -->
+                    <div class="filter-modal" id="filter-modal" style="display: none;">
+                        <div class="filter-modal-content">
+                            <div class="filter-modal-header">
+                                <h3>筛选条件</h3>
+                                <button class="filter-close-btn" id="filter-close-btn">×</button>
+                            </div>
+                            <div class="filter-modal-body">
+                                <div class="filter-section-modal">
+                                    <label class="filter-section-title">行业类型</label>
+                                    <div class="filter-options">
+                                        <button class="filter-option active" data-type="industry" data-value="">全部</button>
+                                        <button class="filter-option" data-type="industry" data-value="industrial">工业制造</button>
+                                        <button class="filter-option" data-type="industry" data-value="tech">科技电子</button>
+                                        <button class="filter-option" data-type="industry" data-value="automotive">汽车交通</button>
+                                        <button class="filter-option" data-type="industry" data-value="medical">医疗健康</button>
+                                        <button class="filter-option" data-type="industry" data-value="fashion">时尚服装</button>
+                                    </div>
+                                </div>
+                                <div class="filter-section-modal">
+                                    <label class="filter-section-title">国家地区</label>
+                                    <div class="filter-options">
+                                        <button class="filter-option active" data-type="country" data-value="">全部</button>
+                                        <button class="filter-option" data-type="country" data-value="china">中国</button>
+                                        <button class="filter-option" data-type="country" data-value="germany">德国</button>
+                                        <button class="filter-option" data-type="country" data-value="usa">美国</button>
+                                        <button class="filter-option" data-type="country" data-value="italy">意大利</button>
+                                    </div>
+                                </div>
+                                <div class="filter-section-modal">
+                                    <label class="filter-section-title">排序方式</label>
+                                    <div class="filter-options">
+                                        <button class="filter-option active" data-type="sort" data-value="smart">智能推荐</button>
+                                        <button class="filter-option" data-type="sort" data-value="time">时间排序</button>
+                                        <button class="filter-option" data-type="sort" data-value="popularity">热度排序</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="filter-modal-footer">
+                                <button class="filter-reset-btn">重置</button>
+                                <button class="filter-confirm-btn">确定</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 展会列表 -->
+                    <div class="exhibition-content">
+                        <div class="exhibition-header">
+                            <div class="result-count">
+                                <span id="result-count">找到 <strong>24</strong> 个展会</span>
+                            </div>
+                        </div>
+
+                        <div class="exhibition-grid-marketplace">
+                            <!-- 展会列表将由 JavaScript 动态生成 -->
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 我的 Tab -->
+            <div id="tab-profile" class="tab-content">
+                <div class="header">
+                    <h1>个人中心</h1>
+                </div>
+
+                <div class="profile-section">
+                    <div class="user-info">
+                        <div class="avatar">
+                            <img src="https://via.placeholder.com/80x80/4A90E2/FFFFFF?text=用户" alt="用户头像">
+                        </div>
+                        <div class="user-details">
+                            <h2>展会达人</h2>
+                            <p>会员等级：黄金会员</p>
+                            <p>关注展会：12个</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <div class="menu-group">
+                        <h3>我的服务</h3>
+                        <div class="menu-list">
+                            <div class="menu-item">
+                                <div class="menu-icon">📋</div>
+                                <span>我的关注</span>
+                                <div class="menu-arrow">></div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-icon">🎫</div>
+                                <span>我的门票</span>
+                                <div class="menu-arrow">></div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-icon">📊</div>
+                                <span>浏览历史</span>
+                                <div class="menu-arrow">></div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-icon">⭐</div>
+                                <span>我的收藏</span>
+                                <div class="menu-arrow">></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-group">
+                        <h3>设置</h3>
+                        <div class="menu-list">
+                            <div class="menu-item">
+                                <div class="menu-icon">⚙️</div>
+                                <span>账户设置</span>
+                                <div class="menu-arrow">></div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-icon">🔔</div>
+                                <span>消息通知</span>
+                                <div class="menu-arrow">></div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-icon">🌐</div>
+                                <span>语言设置</span>
+                                <div class="menu-arrow">></div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-icon">❓</div>
+                                <span>帮助中心</span>
+                                <div class="menu-arrow">></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI 聊天窗口 -->
+        <div class="ai-chat-overlay" id="ai-chat-overlay">
+            <div class="ai-chat-container">
+                <div class="ai-chat-header">
+                    <div class="ai-avatar-large">🤖</div>
+                    <div class="ai-info">
+                        <h3>AI展会顾问</h3>
+                        <p>专业的展会咨询助手</p>
+                    </div>
+                    <button class="ai-chat-close" id="ai-chat-close">✕</button>
+                </div>
+                <div class="ai-chat-messages" id="ai-chat-messages">
+                    <div class="ai-message">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <p>您好！我是您的专属AI展会顾问。我可以帮您：</p>
+                            <ul>
+                                <li>🎯 精准推荐符合您兴趣的展会</li>
+                                <li>📊 分析展会价值和参展建议</li>
+                                <li>🌍 提供全球展会信息和趋势</li>
+                                <li>💡 定制参展策略和时间规划</li>
+                            </ul>
+                            <p>请告诉我您想了解什么？</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="ai-quick-questions">
+                    <button class="quick-question" data-question="推荐一些适合我的工业展会">推荐工业展会</button>
+                    <button class="quick-question" data-question="汉诺威工博会值得参加吗？">汉诺威工博会分析</button>
+                    <button class="quick-question" data-question="2024年下半年有哪些重要展会？">下半年展会</button>
+                    <button class="quick-question" data-question="如何制定参展计划？">参展规划</button>
+                </div>
+                <div class="ai-chat-input">
+                    <input type="text" placeholder="输入您的问题..." id="ai-input">
+                    <button class="ai-send-btn" id="ai-send-btn">📤</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部导航栏 -->
+        <div class="bottom-nav">
+            <div class="nav-item active" data-tab="tab-recommend">
+                <div class="nav-icon">🏠</div>
+                <span>推荐</span>
+            </div>
+            <div class="nav-item" data-tab="tab-exhibitions">
+                <div class="nav-icon">🎪</div>
+                <span>展会</span>
+            </div>
+            <div class="nav-item" data-tab="tab-profile">
+                <div class="nav-icon">👤</div>
+                <span>我的</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
